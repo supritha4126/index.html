@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rojaaaa 🎉</title>
+<style>
+/* Body and background */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating lights (soft background sparkle) */
+.light {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatLights linear infinite;
+}
+
+@keyframes floatLights {
+    0% { transform: translateY(0px) scale(1); opacity:0.2; }
+    50% { transform: translateY(-50px) scale(1.5); opacity:0.8; }
+    100% { transform: translateY(0px) scale(1); opacity:0.2; }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    transform: rotate(-45deg);
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: inherit;
+}
+
+.heart:before { top: -7.5px; left: 0; }
+.heart:after { left: 7.5px; top: 0; }
+
+@keyframes fallHearts {
+    0% { transform: translate(0, -50px) rotate(-45deg); }
+    50% { transform: translate(20px, 50vh) rotate(-45deg); }
+    100% { transform: translate(-20px, 110vh) rotate(-45deg); }
+}
+
+/* Floating birthday card */
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.95);
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.card h1 {
+    color: #e91e63;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.card img {
+    width: 200px;
+    border-radius: 15px;
+    border: 4px solid #e91e63;
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Button */
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    background-color: #e91e63;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #c2185b;
+}
+
+/* Scrollable modal */
+.modal {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.8);
+    z-index: 10;
+    overflow: auto; /* allows scroll */
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+    overflow: auto; /* scrollable if image too tall */
+}
+
+.modal-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎉 Happy Birthday, Rojaaaa! 🎉</h1>
+    <img src="rose.jpg" alt="Rojaaaa Photo">
+    <p>Wishing you endless happiness, love, and laughter 💖</p>
+    <button onclick="openModal()">Open Your Special Letter 💌</button>
+</div>
+
+<!-- Letter Modal -->
+<div class="modal" id="letterModal">
+    <div class="modal-content">
+        <img src="letter.jpg" alt="Birthday Letter">
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+// Floating lights
+for(let i=0;i<50;i++){
+    let light = document.createElement('div');
+    light.classList.add('light');
+    light.style.left = Math.random()*100 + "vw";
+    light.style.top = Math.random()*100 + "vh";
+    light.style.width = light.style.height = Math.random()*4 + 2 + "px";
+    light.style.animationDuration = Math.random()*3+2 + "s";
+    document.body.appendChild(light);
+}
+
+// Falling hearts
+for(let i=0;i<60;i++){
+    let heart = document.createElement("div");
+    heart.classList.add('heart');
+    heart.style.left = Math.random()*100 + "vw";
+    let size = Math.random()*12 + 8;
+    heart.style.width = heart.style.height = size + "px";
+    heart.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+    heart.style.animation = `fallHearts ${Math.random()*5+5}s linear infinite`;
+    document.body.appendChild(heart);
+}
+
+// Modal functions
+function openModal(){
+    document.getElementById('letterModal').style.display = 'flex';
+}
+function closeModal(){
+    document.getElementById('letterModal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
